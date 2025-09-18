@@ -1,0 +1,10 @@
+<div class="container mt-4 p-4 shadow w-50">
+  <h1>Create a new Restaurant</h1>
+     <%= simple_form_for @restaurant do |f| %>
+      <%= f.input :name %>
+      <%= f.input :address %>
+      <%= f.input :category, collection: Restaurant::CATEGORIES, prompt: "Select a category" %>
+      <%= f.submit "Create", class:"btn btn-primary" %> <%= link_to "Cancel", restaurants_path, class: "btn btn-warning" %>
+    <% end %>
+   <p></p>
+</div>

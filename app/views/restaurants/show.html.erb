@@ -1,0 +1,20 @@
+<div class="container mt-3 p-3 shadow w-50">
+  <div class="d-flex justify-content-between align-items-center">
+  <h1><%= @restaurant.name %></h1>
+  <div>
+  <%= link_to "Restaurants", restaurants_path, class:"btn btn-warning h-25" %>
+  <%= link_to "Add a review", new_restaurant_review_path(@restaurant), class:"btn btn-primary h-25" %>
+  </div>
+  </div>
+  <p><%= @restaurant.address %></p>
+  <p><%= @restaurant.category %></p>
+  <hr>
+  <div>
+    <h3>Reviews</h3>
+    <% @restaurant.reviews.each do |review| %>
+      <p><%= "⭐" * review.rating %></p>
+      <p> <%= review.content %></p>
+      <hr>
+    <% end %>
+  </div>
+</div>
